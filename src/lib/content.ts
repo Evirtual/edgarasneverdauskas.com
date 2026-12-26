@@ -454,7 +454,7 @@ export const projects: Project[] = [
       "Cloudflare Workers",
       "Cloudinary",
     ],
-    links: [{ label: "Live product", url: "https://atunicorn.io" }],
+    links: [{ label: "Live product", url: "https://unicorn.edgarasneverdauskas.com" }],
     featured: true,
   },
   {
