@@ -45,7 +45,8 @@ export const roleBullets: Record<string, string[]> = {
 export const productBullets: Record<string, string[]> = {
   // Two short bullets per product, each about one printed line: the CV sits
   // at two pages, and the longer versions pushed the seventh product onto a
-  // third. An empty array would leave a product on the site only.
+  // third. With the Arcade (nine products) it fits only with 5pt between
+  // products, not 8pt. An empty array would leave a product on the site only.
   "css-3d-lab": [
     "Free, growing gallery of 3D models built with CSS, each live beside a step-by-step explanation and editable copy-paste code.",
     "Vite/TypeScript/Sass; pixel-measured sizing, a Playwright QA pass on every model, share images and videos filmed at build.",
@@ -53,6 +54,10 @@ export const productBullets: Record<string, string[]> = {
   jarvis: [
     "Iron Man–style voice assistant with a HUD of the machine's real readings; every subject runs as a thread on a board.",
     "Answered by Gemini or ChatGPT with the user's own key, kept on the device; one back end shared by the PC app and the web version.",
+  ],
+  arcade: [
+    "Seven free-play browser games in one week, from slot and poker to Sudoku and match-3; each an offline PWA, no real money.",
+    "Directed Claude Code; a shared kit gates every deploy on engine and in-browser UI tests, so a failed run publishes nothing.",
   ],
   timeline: [
     "Comparative timeline with organisations as rows on a shared quarterly axis: who shipped what in the same quarter.",

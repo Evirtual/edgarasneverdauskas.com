@@ -87,6 +87,15 @@ export type ProjectLink = {
   url: string;
 };
 
+/** One app inside a project that is a collection, such as the Arcade's games. */
+export type ProjectApp = {
+  name: string;
+  kind: string;
+  url: string;
+  source?: string;
+  article?: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -103,6 +112,9 @@ export type Project = {
   tech: string[];
   links: ProjectLink[];
   note?: string;
+  /** The apps a collection holds, each with its own live page; shown under the summary, headed appsTitle. */
+  appsTitle?: string;
+  apps?: ProjectApp[];
   featured: boolean;
 };
 
@@ -212,6 +224,65 @@ export const projects: Project[] = [
       { label: "Article", url: "https://articles.edgarasneverdauskas.com/jarvis/" },
     ],
     note: "It runs as a PC app with its own server, or as a page on GitHub Pages with none — the same code, and the same behaviour, because the back end is one module given two places to keep keys.",
+    featured: true,
+  },
+  {
+    slug: "arcade",
+    name: "Arcade",
+    logo: "/logos/arcade.svg",
+    role: "Independent Product Engineer",
+    started: "2026",
+    summary:
+      "Seven free-play browser games built in one week — a slot, blackjack, poker, scratch cards, Sudoku, an escape room and a match-3 puzzle — each an installable app that works offline, with free credits only and no real money, behind one arcade room that opens them.",
+    problem:
+      "Ordinary game ideas, the kind people have made for decades. The question was the process: how far one person can direct an AI coding agent from a phone, game after game, without letting a broken build reach the people playing — and what has to be in place so that speed does not cost correctness.",
+    ownership: [
+      "Product direction for all seven: each game began as one message, and every change after it came from playing the build on a phone and saying what felt off",
+      "Claude Code wrote the games, their tests and the tooling; I reviewed by playing, decided what stayed, and asked for the checks that later caught real bugs",
+      "A shared kit every game installs, pinned to a release: an offline cache, a UI test runner in a real browser, and one deploy workflow",
+      "Deploys gated on tests: engine tests and in-browser UI tests must pass before GitHub Pages publishes — 20 of 284 runs failed in the week, and none of those builds went live",
+      "The arcade room: one cabinet per game in its own colours, each opening the live game",
+      "The write-up: a story per game and the numbers behind the week, counted from git, CI and the session logs",
+    ],
+    challenges: [
+      "Fair odds that are shown, not implied: prize tables and payouts are simulated before they ship, and the rules say plainly when a feature tips the game toward the player",
+      "Computer poker players that are not stupid and never peek: a test plays 2,400 hands and fails unless skill levels rank as promised, another checks no robot reads a hidden card",
+      "Layouts that hold on every phone: twice a prize came out wider than its spot in the CI browser, and once a Sudoku board shrank in an older engine — each stopped before release",
+      "Smooth on a mid-range phone: a lag felt on a Pixel 6 in the match-3 started performance work across every game",
+    ],
+    decisions: [
+      "Plain HTML, CSS and JavaScript with no build step and no framework, so a game is its files",
+      "Free credits only, no money, no ads, nothing to buy; progress stays on the device",
+      "Each game in its own repository and on its own address, with the kit as a versioned dependency rather than copied code",
+      "Nothing goes live on a claim: the deploy is the test run, and a failed run publishes nothing",
+    ],
+    tech: [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Service workers",
+      "Playwright",
+      "PWA",
+      "GitHub Actions",
+      "GitHub Pages",
+      "Claude Code",
+    ],
+    links: [
+      { label: "Arcade room", url: "https://arcade.edgarasneverdauskas.com" },
+      { label: "Article", url: "https://articles.edgarasneverdauskas.com/arcade-week/" },
+      { label: "Shared kit", url: "https://github.com/Evirtual/arcade-kit" },
+    ],
+    appsTitle: "The seven games",
+    apps: [
+      { name: "Chime Rush 40", kind: "Slot machine", url: "https://chimerush40.edgarasneverdauskas.com", source: "https://github.com/Evirtual/chime-rush-40", article: "https://articles.edgarasneverdauskas.com/arcade-chime-rush-40/" },
+      { name: "Nightcap", kind: "Blackjack", url: "https://nightcap.edgarasneverdauskas.com", source: "https://github.com/Evirtual/nightcap", article: "https://articles.edgarasneverdauskas.com/arcade-nightcap/" },
+      { name: "Velvet River", kind: "Texas Hold'em", url: "https://velvetriver.edgarasneverdauskas.com", source: "https://github.com/Evirtual/velvet-river", article: "https://articles.edgarasneverdauskas.com/arcade-velvet-river/" },
+      { name: "Lucky Foil", kind: "Scratch cards", url: "https://luckyfoil.edgarasneverdauskas.com", source: "https://github.com/Evirtual/lucky-foil", article: "https://articles.edgarasneverdauskas.com/arcade-lucky-foil/" },
+      { name: "Jade Lattice", kind: "Sudoku", url: "https://jadelattice.edgarasneverdauskas.com", source: "https://github.com/Evirtual/jade-lattice", article: "https://articles.edgarasneverdauskas.com/arcade-jade-lattice/" },
+      { name: "Lilac Lantern", kind: "Escape room", url: "https://lilaclantern.edgarasneverdauskas.com", source: "https://github.com/Evirtual/lilac-lantern", article: "https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/" },
+      { name: "Pebble Tide", kind: "Match-3 puzzle", url: "https://pebbletide.edgarasneverdauskas.com", source: "https://github.com/Evirtual/pebble-tide", article: "https://articles.edgarasneverdauskas.com/arcade-pebble-tide/" },
+    ],
+    note: "Built from 19 to 26 December 2026: 479 commits across the games, 776 tests every deploy must pass, and 487 messages from me — counted from git, CI and the session logs.",
     featured: true,
   },
   {
@@ -520,6 +591,7 @@ export const experience: ExperienceChapter[] = [
     products: [
       "css-3d-lab",
       "jarvis",
+      "arcade",
       "timeline",
       "ampuno",
       "self-aware-writing",

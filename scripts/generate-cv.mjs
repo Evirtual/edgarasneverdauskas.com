@@ -201,7 +201,7 @@ const html = `<!doctype html>
     break-after: avoid;
   }
 
-  .entry { margin-top: 8pt; break-inside: avoid; }
+  .entry { margin-top: 5pt; break-inside: avoid; }
   .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10pt; }
   .name { font-size: 10pt; font-weight: 500; margin: 0; }
   .name .role { font-size: 8.5pt; font-weight: 400; color: var(--accent); }
