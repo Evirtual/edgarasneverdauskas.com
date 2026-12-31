@@ -91,6 +91,8 @@ export type ProjectLink = {
 export type ProjectApp = {
   name: string;
   kind: string;
+  /** Square icon, shown at the height of the text beside it. */
+  logo?: string;
   url: string;
   source?: string;
   article?: string;
@@ -274,13 +276,13 @@ export const projects: Project[] = [
     ],
     appsTitle: "The seven games",
     apps: [
-      { name: "Chime Rush 40", kind: "Slot machine", url: "https://chimerush40.edgarasneverdauskas.com", source: "https://github.com/Evirtual/chime-rush-40", article: "https://articles.edgarasneverdauskas.com/arcade-chime-rush-40/" },
-      { name: "Nightcap", kind: "Blackjack", url: "https://nightcap.edgarasneverdauskas.com", source: "https://github.com/Evirtual/nightcap", article: "https://articles.edgarasneverdauskas.com/arcade-nightcap/" },
-      { name: "Velvet River", kind: "Texas Hold'em", url: "https://velvetriver.edgarasneverdauskas.com", source: "https://github.com/Evirtual/velvet-river", article: "https://articles.edgarasneverdauskas.com/arcade-velvet-river/" },
-      { name: "Lucky Foil", kind: "Scratch cards", url: "https://luckyfoil.edgarasneverdauskas.com", source: "https://github.com/Evirtual/lucky-foil", article: "https://articles.edgarasneverdauskas.com/arcade-lucky-foil/" },
-      { name: "Jade Lattice", kind: "Sudoku", url: "https://jadelattice.edgarasneverdauskas.com", source: "https://github.com/Evirtual/jade-lattice", article: "https://articles.edgarasneverdauskas.com/arcade-jade-lattice/" },
-      { name: "Lilac Lantern", kind: "Escape room", url: "https://lilaclantern.edgarasneverdauskas.com", source: "https://github.com/Evirtual/lilac-lantern", article: "https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/" },
-      { name: "Pebble Tide", kind: "Match-3 puzzle", url: "https://pebbletide.edgarasneverdauskas.com", source: "https://github.com/Evirtual/pebble-tide", article: "https://articles.edgarasneverdauskas.com/arcade-pebble-tide/" },
+      { name: "Chime Rush 40", kind: "Slot machine", logo: "/logos/arcade/chime-rush-40.png", url: "https://chimerush40.edgarasneverdauskas.com", source: "https://github.com/Evirtual/chime-rush-40", article: "https://articles.edgarasneverdauskas.com/arcade-chime-rush-40/" },
+      { name: "Nightcap", kind: "Blackjack", logo: "/logos/arcade/nightcap.png", url: "https://nightcap.edgarasneverdauskas.com", source: "https://github.com/Evirtual/nightcap", article: "https://articles.edgarasneverdauskas.com/arcade-nightcap/" },
+      { name: "Velvet River", kind: "Texas Hold'em", logo: "/logos/arcade/velvet-river.png", url: "https://velvetriver.edgarasneverdauskas.com", source: "https://github.com/Evirtual/velvet-river", article: "https://articles.edgarasneverdauskas.com/arcade-velvet-river/" },
+      { name: "Lucky Foil", kind: "Scratch cards", logo: "/logos/arcade/lucky-foil.png", url: "https://luckyfoil.edgarasneverdauskas.com", source: "https://github.com/Evirtual/lucky-foil", article: "https://articles.edgarasneverdauskas.com/arcade-lucky-foil/" },
+      { name: "Jade Lattice", kind: "Sudoku", logo: "/logos/arcade/jade-lattice.png", url: "https://jadelattice.edgarasneverdauskas.com", source: "https://github.com/Evirtual/jade-lattice", article: "https://articles.edgarasneverdauskas.com/arcade-jade-lattice/" },
+      { name: "Lilac Lantern", kind: "Escape room", logo: "/logos/arcade/lilac-lantern.png", url: "https://lilaclantern.edgarasneverdauskas.com", source: "https://github.com/Evirtual/lilac-lantern", article: "https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/" },
+      { name: "Pebble Tide", kind: "Match-3 puzzle", logo: "/logos/arcade/pebble-tide.png", url: "https://pebbletide.edgarasneverdauskas.com", source: "https://github.com/Evirtual/pebble-tide", article: "https://articles.edgarasneverdauskas.com/arcade-pebble-tide/" },
     ],
     note: "Built from 19 to 26 December 2026: 479 commits across the games, 776 tests every deploy must pass, and 487 messages from me — counted from git, CI and the session logs.",
     featured: true,

@@ -126,15 +126,26 @@ export default async function ProjectPage({
               {project.apps.map((app) => (
                 <li
                   key={app.url}
-                  className="rounded-2xl border border-[var(--color-border)] p-4"
+                  className="flex items-center gap-4 rounded-2xl border border-[var(--color-border)] p-4"
                 >
-                  <p className="font-medium text-[var(--color-ink)]">{app.name}</p>
-                  <p className="text-sm text-[var(--color-ink-muted)]">{app.kind}</p>
-                  <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    <a href={app.url} target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] underline-offset-4 hover:underline">Play ↗</a>
-                    {app.article && <a href={app.article} target="_blank" rel="noopener noreferrer" className="text-[var(--color-ink-muted)] underline-offset-4 hover:underline">Story ↗</a>}
-                    {app.source && <a href={app.source} target="_blank" rel="noopener noreferrer" className="text-[var(--color-ink-muted)] underline-offset-4 hover:underline">Code ↗</a>}
-                  </p>
+                  {app.logo && (
+                    <img
+                      src={app.logo}
+                      alt=""
+                      width={76}
+                      height={76}
+                      className="h-[76px] w-[76px] shrink-0 rounded-2xl max-[359px]:h-16 max-[359px]:w-16"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-medium text-[var(--color-ink)]">{app.name}</p>
+                    <p className="text-sm text-[var(--color-ink-muted)]">{app.kind}</p>
+                    <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                      <a href={app.url} target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] underline-offset-4 hover:underline">Play ↗</a>
+                      {app.article && <a href={app.article} target="_blank" rel="noopener noreferrer" className="text-[var(--color-ink-muted)] underline-offset-4 hover:underline">Story ↗</a>}
+                      {app.source && <a href={app.source} target="_blank" rel="noopener noreferrer" className="text-[var(--color-ink-muted)] underline-offset-4 hover:underline">Code ↗</a>}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
